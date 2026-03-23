@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>khonshu__ — 無下限術師</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Dela+Gothic+One&family=Share+Tech+Mono&family=Shippori+Mincho:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void: #04060e;
+            --blue: #1a8cff;
+            --blue-bright: #3aabff;
+            --blue-dim: #0a2860;
+            --blue-trace: rgba(26,140,255,0.06);
+            --six-eyes: #00d4ff;
+            --white: #f0f4ff;
+            --ice: #b8d4ff;
+            --ice-dim: #5a80b8;
+            --text: #c8d8f0;
+            --text-dim: #3a5278;
+            --text-muted: #14203a;
+            --glass: rgba(4,8,20,0.82);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--void);
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* GRAIN */
+        body::after {
+            content: ''; position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9000;
+        }
+
+        /* CURSOR */
+        .cursor-dot {
+            position: fixed; width: 8px; height: 8px;
+            background: var(--six-eyes); border-radius: 50%;
+            pointer-events: none; z-index: 99999;
+            transform: translate(-50%,-50%);
+            box-shadow: 0 0 10px var(--six-eyes), 0 0 28px rgba(30,144,255,0.5);
+        }
+
+        /* RAILS */
+        .jp-rail {
+            position: fixed; right: 1.6rem; top: 50%;
+            transform: translateY(-50%);
+            z-index: 200; writing-mode: vertical-rl;
+            display: flex; flex-direction: column; gap: 0.1rem;
+        }
+        .jp-rail span {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 0.58rem; color: var(--text-muted); letter-spacing: 0.3em;
+        }
+        .jp-rail .hi { color: var(--blue); opacity: 0.55; }
+        .jp-rail-left {
+            position: fixed; left: 1.4rem; top: 50%;
+            transform: translateY(-50%);
+            z-index: 200; writing-mode: vertical-rl;
+        }
+        .jp-rail-left span { font-size: 0.48rem; color: var(--text-muted); letter-spacing: 0.22em; }
+
+        /* ══ NAV ══ */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000; height: 52px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 3.5rem;
+            background: rgba(4,6,14,0.94);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26,140,255,0.14);
+        }
+        nav::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--blue) 30%, var(--six-eyes) 50%, var(--blue) 70%, transparent 100%);
+            opacity: 0.45;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.9rem; }
+        .nav-infinity {
+            font-family: 'Noto Serif JP', serif; font-weight: 900;
+            font-size: 1.1rem; color: var(--blue); opacity: 0.5;
+        }
+        .nav-sep { width: 1px; height: 20px; background: rgba(26,140,255,0.2); }
+        .nav-name {
+            font-family: 'Dela Gothic One', sans-serif;
+            font-size: 1rem; color: #fff; letter-spacing: 0.04em; text-transform: lowercase;
+        }
+        .nav-name em { font-style: normal; color: var(--six-eyes); text-shadow: 0 0 14px rgba(0,212,255,0.5); }
+        .nav-sub {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 0.52rem; color: var(--ice-dim); letter-spacing: 0.2em;
+            display: block; margin-top: 0.05rem;
+        }
+        nav ul { list-style: none; display: flex; align-items: center; gap: 0; }
+        nav ul li a {
+            display: block; padding: 0 1.4rem; height: 52px; line-height: 52px;
+            font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--text-dim); text-decoration: none;
+            border-left: 1px solid rgba(26,140,255,0.08);
+            transition: color 0.2s, background 0.2s; position: relative;
+        }
+        nav ul li:last-child a { border-right: 1px solid rgba(26,140,255,0.08); }
+        nav ul li a::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: var(--six-eyes); opacity: 0; transition: opacity 0.2s;
+        }
+        nav ul li a:hover { color: var(--white); background: rgba(26,140,255,0.05); }
+        nav ul li a:hover::before { opacity: 1; }
+
+        /* ══ HERO ══ */
+        #home {
+            position: relative;
+            height: 75vh;
+            min-height: 75vh;
+            overflow: visible; background: transparent;
+        }
+        #home::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 300px;
+            background: linear-gradient(to bottom, transparent, var(--void));
+            pointer-events: none; z-index: 2;
+        }
+        .hero-content {
+            position: absolute;
+            bottom: 420px;
+            left: 4.5rem;
+            z-index: 10;
+            max-width: 80vw;
+        }
+
+        /* chapter badge */
+        .hero-chapter {
+            display: inline-flex; align-items: center; gap: 0.7rem;
+            margin-bottom: 1.4rem;
+            opacity: 0; animation: fadeUp 0.5s ease forwards 0.2s;
+        }
+        .chapter-badge {
+            font-family: 'Noto Serif JP', serif; font-weight: 900;
+            font-size: 0.56rem; color: var(--blue);
+            border: 1px solid rgba(26,140,255,0.3);
+            padding: 0.18rem 0.6rem; letter-spacing: 0.2em;
+            background: rgba(26,140,255,0.06);
+        }
+        .chapter-sub {
+            font-size: 0.53rem; letter-spacing: 0.42em;
+            color: var(--ice-dim); text-transform: uppercase;
+        }
+        .chapter-dash { width: 55px; height: 1px; background: linear-gradient(90deg, var(--blue), transparent); }
+
+        /* kanji sub */
+        .hero-kanji {
+            font-family: 'Shippori Mincho', serif; font-weight: 800;
+            font-size: clamp(0.9rem, 2vw, 1.4rem);
+            color: rgba(138,43,226,0.65); letter-spacing: 0.5em;
+            display: block; margin-bottom: 0.1rem;
+            opacity: 0; animation: fadeUp 0.5s ease forwards 0.35s;
+        }
+
+        /* MAIN NAME */
+        h1.hero-name {
+            font-family: 'Dela Gothic One', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 10rem);
+            line-height: 0.82; color: #fff;
+            text-transform: lowercase; letter-spacing: -0.02em;
+            text-shadow: 0 0 60px rgba(26,140,255,0.4), 0 0 120px rgba(0,80,200,0.25);
+            opacity: 0; animation: fadeUp 0.7s ease forwards 0.45s;
+        }
+        .name-under {
+            display: block; color: var(--six-eyes);
+            font-size: 0.38em; line-height: 1.4; letter-spacing: 0.04em;
+            text-shadow: 0 0 30px rgba(0,212,255,0.7);
+        }
+
+        /* bottom strip */
+        .hero-strip {
+            display: flex; align-items: flex-end; gap: 3rem; margin-top: 1rem;
+            opacity: 0; animation: fadeUp 0.5s ease forwards 0.8s;
+        }
+        .strip-left { display: flex; flex-direction: column; gap: 0.9rem; }
+
+        .status-row { display: flex; align-items: center; gap: 0.6rem; }
+        .pulse-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: var(--six-eyes); box-shadow: 0 0 8px var(--six-eyes);
+            animation: blink 1.8s ease-in-out infinite; flex-shrink: 0;
+        }
+        @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.25} }
+        .status-text { font-size: 0.5rem; letter-spacing: 0.3em; color: var(--ice-dim); text-transform: uppercase; }
+
+        .energy-bars { display: flex; gap: 1.5rem; }
+        .ebar { display: flex; flex-direction: column; gap: 0.28rem; }
+        .ebar-label { font-size: 0.43rem; letter-spacing: 0.28em; color: var(--text-dim); text-transform: uppercase; }
+        .ebar-track { width: 80px; height: 2px; background: rgba(26,140,255,0.1); position: relative; }
+        .ebar-fill {
+            position: absolute; top: 0; left: 0; height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--six-eyes));
+            box-shadow: 0 0 6px var(--blue);
+        }
+        .ebar-val { font-size: 0.45rem; color: var(--ice-dim); letter-spacing: 0.1em; }
+
+        .hero-games { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .gpill {
+            font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase;
+            padding: 0.24rem 0.75rem;
+            border: 1px solid rgba(26,140,255,0.22);
+            color: var(--ice-dim); background: rgba(26,140,255,0.04);
+            transition: all 0.2s; cursor: default; position: relative;
+        }
+        .gpill::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+            background: var(--blue); opacity: 0; transition: opacity 0.2s;
+        }
+        .gpill:hover { color: var(--white); border-color: var(--blue); }
+        .gpill:hover::before { opacity: 1; }
+
+        .hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-left: auto; }
+        .hero-scroll span { font-size: 0.44rem; letter-spacing: 0.3em; color: var(--text-muted); writing-mode: vertical-rl; text-transform: uppercase; }
+        .scroll-bar { width: 1px; height: 55px; background: linear-gradient(to bottom, var(--blue), transparent); animation: scrollPulse 2.2s ease-in-out infinite; }
+        @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)}50%{opacity:0.9;transform:scaleY(1.1)} }
+
+        /* ══ CHAPTER BREAK ══ */
+        .chapter-break {
+            position: relative; z-index: 1; background: var(--void);
+            display: flex; align-items: center; gap: 1.5rem;
+            padding: 0.9rem 4.5rem;
+            border-top: 1px solid rgba(26,140,255,0.08);
+            border-bottom: 1px solid rgba(26,140,255,0.08);
+        }
+        .cb-num {
+            font-family: 'Noto Serif JP', serif; font-weight: 900;
+            font-size: 0.58rem; color: var(--blue);
+            border: 1px solid rgba(26,140,255,0.25); padding: 0.2rem 0.65rem;
+            letter-spacing: 0.2em; background: rgba(26,140,255,0.05); white-space: nowrap;
+        }
+        .cb-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(26,140,255,0.35), rgba(0,212,255,0.55), rgba(26,140,255,0.15), transparent); }
+        .cb-jp { font-family: 'Noto Serif JP', serif; font-size: 0.52rem; color: var(--text-muted); letter-spacing: 0.3em; }
+
+        /* ══ SECTIONS ══ */
+        section.jjk-section {
+            position: relative; z-index: 1;
+            background: var(--void); padding: 3.5rem 4.5rem;
+        }
+
+        .sec-eyebrow { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+        .sec-eyebrow-line { width: 18px; height: 1px; background: var(--blue); }
+        .sec-eyebrow-text { font-size: 0.5rem; letter-spacing: 0.42em; color: var(--blue); text-transform: uppercase; }
+        .sec-title {
+            font-family: 'Dela Gothic One', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4.8rem);
+            color: #fff; text-transform: lowercase;
+            line-height: 0.88; letter-spacing: -0.01em; margin-bottom: 1.8rem;
+        }
+        .sec-title em { font-style: normal; color: var(--six-eyes); }
+
+        /* ══ ABOUT ══ */
+        .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 4rem; align-items: start; }
+
+        /* white manga ink panels */
+        .ink-panel {
+            background: #fff;
+            border: 2.5px solid #0a0a14;
+            box-shadow: 5px 5px 0 #0a0a14;
+            margin-bottom: 1.2rem; position: relative;
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+        }
+        .ink-panel-inner {
+            padding: 1.1rem 1.35rem 1rem;
+            border: 1.5px solid #0a0a14; margin: 4px;
+            clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+        }
+        .ink-panel-file {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.45rem; letter-spacing: 0.3em;
+            color: #0d2b6e; text-transform: uppercase; margin-bottom: 0.5rem; opacity: 0.65;
+        }
+        .ink-panel-text {
+            font-family: 'Noto Serif JP', serif; font-weight: 700;
+            font-size: 0.82rem; line-height: 1.95; color: #0d2b6e;
+        }
+        .ink-panel-text strong { color: #071840; font-weight: 900; }
+        .ink-panel-jp {
+            display: block; font-family: 'Shippori Mincho', serif; font-weight: 800;
+            font-size: 0.5rem; letter-spacing: 0.3em; color: #334;
+            text-align: right; margin-top: 0.5rem; opacity: 0.55;
+        }
+
+        /* JJK quote */
+        .jjk-quote {
+            margin-top: 1.2rem; padding: 1rem 1.2rem 1rem 1.8rem;
+            border-left: 3px solid var(--blue); background: rgba(26,140,255,0.04); position: relative;
+        }
+        .jjk-quote::before {
+            content: '「'; position: absolute; top: -0.5rem; left: 0.5rem;
+            font-family: 'Noto Serif JP', serif; font-size: 1.6rem; color: var(--blue); opacity: 0.4;
+        }
+        .jjk-quote p { font-family: 'Shippori Mincho', serif; font-size: 0.85rem; line-height: 2.1; color: var(--ice); font-style: italic; }
+        .jjk-quote cite { display: block; margin-top: 0.4rem; font-size: 0.47rem; letter-spacing: 0.22em; color: var(--text-dim); font-style: normal; }
+
+        /* technique register */
+        .technique-label {
+            font-size: 0.47rem; letter-spacing: 0.4em; color: var(--blue); text-transform: uppercase;
+            padding-bottom: 0.5rem; border-bottom: 1px solid rgba(26,140,255,0.15); margin-bottom: 1rem;
+        }
+        .kanji-grid {
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 1px; background: rgba(26,140,255,0.1);
+            border: 1px solid rgba(26,140,255,0.12); margin-bottom: 1.8rem;
+        }
+        .kanji-cell {
+            background: rgba(4,7,18,0.95); padding: 0.9rem 0.3rem; text-align: center;
+            transition: background 0.22s; cursor: default; position: relative;
+        }
+        .kanji-cell::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: var(--six-eyes); opacity: 0; transition: opacity 0.22s;
+        }
+        .kanji-cell:hover { background: rgba(26,140,255,0.07); }
+        .kanji-cell:hover::after { opacity: 1; }
+        .k-jp { font-family: 'Noto Serif JP', serif; font-weight: 900; font-size: 1.5rem; color: var(--blue); opacity: 0.65; display: block; line-height: 1; }
+        .k-en { font-size: 0.42rem; letter-spacing: 0.14em; color: var(--text-muted); display: block; margin-top: 0.28rem; text-transform: uppercase; }
+
+        /* game rows */
+        .game-list { display: flex; flex-direction: column; gap: 1px; }
+        .game-row {
+            display: flex; align-items: stretch;
+            background: rgba(4,7,18,0.9); border: 1px solid rgba(26,140,255,0.07);
+            position: relative; overflow: hidden; transition: border-color 0.2s, background 0.2s;
+        }
+        .game-row::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+            background: var(--six-eyes); opacity: 0; transition: opacity 0.2s;
+        }
+        .game-row:hover { border-color: rgba(26,140,255,0.2); background: rgba(26,140,255,0.04); }
+        .game-row:hover::before { opacity: 1; }
+        .game-row-num {
+            font-family: 'Noto Serif JP', serif; font-weight: 900;
+            font-size: 1rem; color: rgba(26,140,255,0.18);
+            padding: 0.85rem 0.8rem; min-width: 44px; text-align: center;
+            border-right: 1px solid rgba(26,140,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .game-row-body { flex: 1; padding: 0.75rem 0.9rem; }
+        .game-row-name { font-family: 'Dela Gothic One', sans-serif; font-size: 0.78rem; color: var(--text); text-transform: lowercase; margin-bottom: 0.2rem; }
+        .game-row-desc { font-family: 'Noto Serif JP', serif; font-weight: 300; font-size: 0.64rem; color: var(--text-dim); line-height: 1.6; }
+        .game-row-grade { font-size: 0.43rem; letter-spacing: 0.1em; color: var(--ice-dim); padding: 0.75rem 0.65rem; border-left: 1px solid rgba(26,140,255,0.06); display: flex; align-items: center; writing-mode: vertical-rl; }
+
+        /* ══ CLIPS ══ */
+        .clips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+        .clip-card {
+            background: rgba(4,7,18,0.95); border: 1px solid rgba(26,140,255,0.08);
+            position: relative; overflow: hidden; transition: border-color 0.25s;
+        }
+        .clip-card:hover { border-color: rgba(26,140,255,0.24); }
+        .clip-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 2;
+            background: linear-gradient(90deg, var(--blue), var(--six-eyes), transparent);
+        }
+        .clip-thumb {
+            width: 100%; aspect-ratio: 16/9;
+            display: flex; align-items: center; justify-content: center;
+            background: #000; position: relative; overflow: hidden;
+        }
+        .clip-thumb::before {
+            content: ''; position: absolute; inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(26,140,255,0.025) 2px, rgba(26,140,255,0.025) 3px); z-index: 1;
+        }
+        .clip-thumb::after {
+            content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(26,140,255,0.1) 0%, transparent 70%);
+            top: 50%; left: 50%; transform: translate(-50%,-50%);
+        }
+        .clip-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; opacity: 0.32; transition: opacity 0.2s; }
+        .clip-card:hover .clip-inner { opacity: 0.58; }
+        .clip-btn { width: 42px; height: 42px; border: 1px solid rgba(26,140,255,0.35); display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 0.9rem; background: rgba(26,140,255,0.07); }
+        .clip-lbl { font-size: 0.5rem; letter-spacing: 0.25em; color: var(--ice-dim); text-transform: uppercase; }
+        .clip-lbl-jp { font-family: 'Noto Serif JP', serif; font-size: 0.48rem; color: var(--text-dim); letter-spacing: 0.16em; }
+        .clip-bar { padding: 0.55rem 0.9rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(26,140,255,0.07); background: rgba(3,5,12,0.7); }
+        .clip-id { font-size: 0.5rem; letter-spacing: 0.2em; color: var(--blue); }
+        .clip-game { font-family: 'Noto Serif JP', serif; font-size: 0.62rem; color: var(--text-dim); }
+
+        /* ══ FOOTER ══ */
+        footer {
+            position: relative; z-index: 1; background: var(--void);
+            border-top: 1px solid rgba(26,140,255,0.1);
+            padding: 2rem 4.5rem;
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        }
+        footer::before {
+            content: ''; position: absolute; top: 0; left: 4.5rem; right: 4.5rem; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(26,140,255,0.45), rgba(0,212,255,0.6), rgba(26,140,255,0.45), transparent);
+        }
+        .ft-left { font-size: 0.48rem; letter-spacing: 0.25em; color: var(--text-muted); line-height: 2.3; }
+        .ft-center { font-family: 'Dela Gothic One', sans-serif; font-size: 1.5rem; color: var(--blue); text-align: center; letter-spacing: 0.03em; text-transform: lowercase; text-shadow: 0 0 28px rgba(26,140,255,0.5); }
+        .ft-center em { font-style: normal; color: var(--six-eyes); }
+        .ft-right { text-align: right; font-size: 0.48rem; letter-spacing: 0.25em; color: var(--text-muted); line-height: 2.3; }
+
+        /* ══ REVEAL + ANIMATIONS ══ */
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+
+        /* PAGE HIDE */
+        .page-hidden { opacity: 0; pointer-events: none; transition: opacity 0.9s ease; }
+        .page-hidden.page-visible { opacity: 1; pointer-events: auto; }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            nav { padding: 0 1.5rem; }
+            #home { padding: 0 1.5rem 4.5rem; }
+            section.jjk-section { padding: 5rem 1.5rem; }
+            .chapter-break { padding: 1.2rem 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .clips-grid { grid-template-columns: 1fr; }
+            footer { padding: 2rem 1.5rem; grid-template-columns: 1fr; gap: 0.8rem; text-align: center; }
+            .ft-right { text-align: center; }
+            .jp-rail, .jp-rail-left { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<canvas id="domainCanvas"></canvas>
+
+<div class="page-hidden" id="pageContent">
+
+<div class="jp-rail">
+    <span class="hi">無</span><span>下</span><span>限</span><span>術</span><span>師</span>
+    <span style="margin-top:1rem">K</span><span>H</span><span>O</span><span>N</span><span>S</span><span>H</span><span>U</span>
+</div>
+<div class="jp-rail-left"><span>INFINITY // SIX EYES // LIMITLESS</span></div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-brand">
+        <span class="nav-infinity">∞</span>
+        <div class="nav-sep"></div>
+        <div>
+            <div class="nav-name">khonshu<em>__</em></div>
+            <span class="nav-sub">無下限呪術 · Limitless</span>
+        </div>
+    </div>
+    <ul>
+        <li><a href="#home">概要</a></li>
+        <li><a href="#about">術師</a></li>
+        <li><a href="#highlights">映像</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-content">
+        <div class="hero-chapter">
+            <span class="chapter-badge">第零章</span>
+            <span class="chapter-sub">Domain Expansion · Activated</span>
+            <div class="chapter-dash"></div>
+        </div>
+        <span class="hero-kanji">虚式・茈 — Hollow Purple</span>
+        <h1 class="hero-name">
+            khonshu
+            <span class="name-under">__ · 無下限術師</span>
+        </h1>
+        <div class="hero-strip">
+            <div class="strip-left">
+                <div class="status-row">
+                    <div class="pulse-dot"></div>
+                    <span class="status-text">六眼覚醒 · Six Eyes Active · Infinity ON</span>
+                </div>
+                <div class="energy-bars">
+                    <div class="ebar">
+                        <span class="ebar-label">CE Output</span>
+                        <div class="ebar-track"><div class="ebar-fill" style="width:100%"></div></div>
+                        <span class="ebar-val">∞</span>
+                    </div>
+                    <div class="ebar">
+                        <span class="ebar-label">Win Rate</span>
+                        <div class="ebar-track"><div class="ebar-fill" style="width:91%"></div></div>
+                        <span class="ebar-val">LIMITLESS</span>
+                    </div>
+                    <div class="ebar">
+                        <span class="ebar-label">Grade</span>
+                        <div class="ebar-track"><div class="ebar-fill" style="width:100%"></div></div>
+                        <span class="ebar-val">SPECIAL-∞</span>
+                    </div>
+                </div>
+                <div class="hero-games">
+                    <span class="gpill">Fortnite</span>
+                    <span class="gpill">Marvel Rivals</span>
+                    <span class="gpill">Rocket League</span>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <div class="scroll-bar"></div>
+                <span>Scroll</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHAPTER BREAK -->
+<div class="chapter-break">
+    <span class="cb-num">第一章 · CHAPTER ONE</span>
+    <div class="cb-line"></div>
+    <span class="cb-jp">人物情報</span>
+</div>
+
+<!-- ABOUT -->
+<section class="jjk-section" id="about">
+    <div class="sec-eyebrow reveal">
+        <div class="sec-eyebrow-line"></div>
+        <span class="sec-eyebrow-text">無下限術師 · Sorcerer Profile</span>
+    </div>
+    <h2 class="sec-title reveal">WHO IS<br><em>khonshu__</em></h2>
+
+    <div class="about-grid">
+        <div>
+            <div class="ink-panel reveal">
+                <div class="ink-panel-inner">
+                    <div class="ink-panel-file">// File 001 · Threat Classification</div>
+                    <p class="ink-panel-text">Not just a player — a <strong>phenomenon with six eyes</strong>. Every opponent's movement is read before it happens. Infinity separates intention from contact. Nothing gets through.</p>
+                    <span class="ink-panel-jp">六眼・無下限呪術師</span>
+                </div>
+            </div>
+            <div class="ink-panel reveal">
+                <div class="ink-panel-inner">
+                    <div class="ink-panel-file">// File 002 · Combat Record</div>
+                    <p class="ink-panel-text">From Fortnite rotations to Marvel Rivals picks, from Rocket League reads to every clutch moment — khonshu doesn't react. He <strong>already knows</strong>.</p>
+                    <span class="ink-panel-jp">全ての動きは既に計算済みだ</span>
+                </div>
+            </div>
+            <div class="jjk-quote reveal">
+                <p>Throughout Heaven and Earth, I alone am the honored one.</p>
+                <cite>— khonshu__ · Limitless Doctrine</cite>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="technique-label">無下限呪術 — Technique Register</div>
+            <div class="kanji-grid">
+                <div class="kanji-cell"><span class="k-jp">蒼</span><span class="k-en">Blue</span></div>
+                <div class="kanji-cell"><span class="k-jp">赫</span><span class="k-en">Red</span></div>
+                <div class="kanji-cell"><span class="k-jp">茈</span><span class="k-en">Purple</span></div>
+                <div class="kanji-cell"><span class="k-jp">∞</span><span class="k-en">Infinity</span></div>
+            </div>
+            <div class="technique-label">領域展開 — Active Domains</div>
+            <div class="game-list">
+                <div class="game-row">
+                    <span class="game-row-num">01</span>
+                    <div class="game-row-body">
+                        <div class="game-row-name">fortnite</div>
+                        <div class="game-row-desc">Rotations mapped before the storm. Builds read before they rise. The six eyes see every angle.</div>
+                    </div>
+                    <span class="game-row-grade">∞-GRADE</span>
+                </div>
+                <div class="game-row">
+                    <span class="game-row-num">02</span>
+                    <div class="game-row-body">
+                        <div class="game-row-name">marvel rivals</div>
+                        <div class="game-row-desc">Team comp decoded in the lobby. Picks countered before locking. Infinity between him and the L.</div>
+                    </div>
+                    <span class="game-row-grade">SPECIAL</span>
+                </div>
+                <div class="game-row">
+                    <span class="game-row-num">03</span>
+                    <div class="game-row-body">
+                        <div class="game-row-name">rocket league</div>
+                        <div class="game-row-desc">Every boost pad, every rotation, every 50/50 — predetermined. The ball follows his will.</div>
+                    </div>
+                    <span class="game-row-grade">LIMITLESS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHAPTER BREAK -->
+<div class="chapter-break">
+    <span class="cb-num">第二章 · CHAPTER TWO</span>
+    <div class="cb-line"></div>
+    <span class="cb-jp">ハイライト映像</span>
+</div>
+
+<!-- HIGHLIGHTS -->
+<section class="jjk-section" id="highlights">
+    <div class="sec-eyebrow reveal">
+        <div class="sec-eyebrow-line"></div>
+        <span class="sec-eyebrow-text">クリップ · Highlight Footage</span>
+    </div>
+    <h2 class="sec-title reveal">HIGHLIGHT<br><em>reel</em></h2>
+    <div class="clips-grid reveal">
+        <div class="clip-card">
+            <div class="clip-thumb"><div class="clip-inner"><div class="clip-btn">▶</div><div class="clip-lbl">Clip Loading</div><div class="clip-lbl-jp">映像読み込み中</div></div></div>
+            <div class="clip-bar"><span class="clip-id">CLIP · 001</span><span class="clip-game">フォートナイト</span></div>
+        </div>
+        <div class="clip-card">
+            <div class="clip-thumb"><div class="clip-inner"><div class="clip-btn">▶</div><div class="clip-lbl">Clip Loading</div><div class="clip-lbl-jp">映像読み込み中</div></div></div>
+            <div class="clip-bar"><span class="clip-id">CLIP · 002</span><span class="clip-game">マーベルライバルズ</span></div>
+        </div>
+        <div class="clip-card">
+            <div class="clip-thumb"><div class="clip-inner"><div class="clip-btn">▶</div><div class="clip-lbl">Clip Loading</div><div class="clip-lbl-jp">映像読み込み中</div></div></div>
+            <div class="clip-bar"><span class="clip-id">CLIP · 003</span><span class="clip-game">ロケットリーグ</span></div>
+        </div>
+        <div class="clip-card">
+            <div class="clip-thumb"><div class="clip-inner"><div class="clip-btn">▶</div><div class="clip-lbl">Clip Loading</div><div class="clip-lbl-jp">映像読み込み中</div></div></div>
+            <div class="clip-bar"><span class="clip-id">CLIP · 004</span><span class="clip-game">虚式 · 茈</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-left">無下限呪術師<br>天元 · 六眼 · 無限</div>
+    <div class="ft-center">khonshu<em>__</em></div>
+    <div class="ft-right">虚式 · 茈<br>Hollow Purple</div>
+</footer>
+
+</div><!-- end #pageContent -->
+
+<script>
+// Cursor
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+    dot.style.left = e.clientX + 'px';
+    dot.style.top  = e.clientY + 'px';
+});
+// Reveal page content when idle domain begins
+const pageContent = document.getElementById('pageContent');
+let pageRevealed = false;
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ══════════════════════════════════════════════════════
+//  DOMAIN EXPANSION — CINEMATIC SEQUENCE
+//
+//  PHASE 1 (0 – 3.0s):  Rapid colored slash lines
+//                        Purple / Blue / Red strobing
+//  PHASE 2 (3.0 – 4.5s): Lines collapse to center,
+//                        orb explodes outward
+//  PHASE 3 (4.5s+):     Unlimited Void idle loop
+// ══════════════════════════════════════════════════════
+(function(){
+    const canvas = document.getElementById('domainCanvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, CX, CY;
+
+    const rnd   = (a,b) => a + Math.random()*(b-a);
+    const rndI  = (a,b) => Math.floor(rnd(a,b));
+    const lerp  = (a,b,t) => a+(b-a)*t;
+    const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+    const easeIO= t => t<0.5 ? 2*t*t : -1+(4-2*t)*t;
+    const easeO = t => 1-(1-t)*(1-t);
+
+    function resize(){
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        CX = W/2; CY = H/2;
+    }
+    resize();
+    window.addEventListener('resize', ()=>{ resize(); initIdle(); });
+
+    const P1_END = 3.0;
+    const P2_END = 4.5;
+
+    // ─────────────────────────────────────────────
+    //  PHASE 1  — colored energy slashes
+    // ─────────────────────────────────────────────
+    const COLORS = [
+        [138, 43, 226],   // purple
+        [30,  144,255],   // blue
+        [220, 20,  60],   // red
+        [170,  0, 255],   // violet
+        [0,  190, 255],   // cyan
+        [255,  0,  90],   // hot red
+        [100, 60, 255],   // indigo
+    ];
+
+    // Pre-bake all slash events for phase 1
+    // Lines are HORIZONTAL, packed in tight rows across the full screen height
+    const slashEvents = [];
+    (function(){
+        let t = 0.0;
+        while(t < P1_END - 0.05){
+            const col   = COLORS[rndI(0, COLORS.length)];
+            const lines = [];
+
+            // Pick a band of the screen (top, middle, bottom, or full sweep)
+            const bandMode = rndI(0, 4); // 0=top, 1=mid, 2=bottom, 3=full
+            let yMin, yMax;
+            if(bandMode === 0){ yMin=0;      yMax=H*0.38; }
+            else if(bandMode===1){ yMin=H*0.3; yMax=H*0.7;  }
+            else if(bandMode===2){ yMin=H*0.62;yMax=H;      }
+            else               { yMin=0;      yMax=H;       }
+
+            // Row spacing: very tight — 3 to 8 px apart
+            const spacing = rnd(3, 8);
+            let y = yMin + rnd(0, spacing);
+            while(y < yMax){
+                // Each row is a full-width horizontal line ±tiny angle wobble
+                const ang  = rnd(-0.012, 0.012); // almost perfectly flat
+                const half = W * rnd(0.55, 0.72); // full or near-full width
+                const cx   = W * rnd(0.28, 0.72); // center x varies slightly
+
+                // thin lines — looks like scan rows
+                const coreW = rnd(0.5, 2.2);
+                const glowW = rnd(4, 18);
+
+                lines.push({
+                    x0: cx - Math.cos(ang)*half,
+                    y0: y  - Math.sin(ang)*half,
+                    x1: cx + Math.cos(ang)*half,
+                    y1: y  + Math.sin(ang)*half,
+                    coreW,
+                    glowW,
+                    op:     rnd(0.55, 1.0),
+                    glowOp: rnd(0.12, 0.38),
+                });
+                y += spacing + rnd(-1, 1);
+            }
+
+            slashEvents.push({ t, col, lines, dur: rnd(0.08, 0.22) });
+            t += rnd(0.03, 0.18);
+        }
+    })();
+
+    // ─────────────────────────────────────────────
+    //  PHASE 3  — Unlimited Void idle geometry
+    // ─────────────────────────────────────────────
+    let blobs=[], idleSlashes=[], rays=[], particles=[], rings=[], lastRing=0;
+
+    function initIdle(){
+        blobs=[]; idleSlashes=[]; rays=[]; particles=[];
+
+        // Big ink blobs — pushed to edges, clear center
+        for(let i=0;i<10;i++){
+            const ang=rnd(0,Math.PI*2);
+            const d=rnd(W*0.38, W*0.68);
+            const cx=CX+Math.cos(ang)*d, cy=CY+Math.sin(ang)*d*0.72;
+            const sz=rnd(40,160);
+            const n=rndI(10,20);
+            const pts=[];
+            for(let p=0;p<n;p++){
+                const a=(p/n)*Math.PI*2+rnd(-0.28,0.28);
+                pts.push([cx+Math.cos(a)*sz*rnd(0.35,1.65), cy+Math.sin(a)*sz*rnd(0.35,1.65)]);
+            }
+            const spikes=Array.from({length:rndI(6,14)},()=>{
+                const a=rnd(0,Math.PI*2), len=rnd(sz*0.5,sz*2.5);
+                const nS=rndI(4,7), tw=rnd(4,sz*0.28);
+                const sp=[];
+                for(let s=0;s<nS;s++){
+                    const f=(s+1)/nS;
+                    const sx=cx+Math.cos(a)*len*f, sy=cy+Math.sin(a)*len*f*0.8;
+                    const hw=tw*(1-f*0.7), pa=a+Math.PI/2;
+                    sp.push([sx+Math.cos(pa)*hw,sy+Math.sin(pa)*hw],
+                            [sx-Math.cos(pa)*hw,sy-Math.sin(pa)*hw]);
+                }
+                return sp;
+            });
+            const drops=Array.from({length:rndI(10,28)},()=>({
+                x:cx+rnd(-sz*3,sz*3), y:cy+rnd(-sz*2.5,sz*2.5), r:rnd(1.5,20),
+            }));
+            blobs.push({cx,cy,pts,spikes,drops,op:rnd(0.6,1),ph:rnd(0,Math.PI*2),spd:rnd(0.5,1.2)});
+        }
+
+        // White idle slashes
+        for(let i=0;i<22;i++){
+            const ang=rnd(0,Math.PI*2);
+            const px=rnd(-W*0.1,W*1.1), py=rnd(-H*0.1,H*1.1);
+            const h=rnd(W*0.25,W*1.1);
+            idleSlashes.push({
+                x0:px-Math.cos(ang)*h, y0:py-Math.sin(ang)*h,
+                x1:px+Math.cos(ang)*h, y1:py+Math.sin(ang)*h,
+                w:rnd(0.4,5), op:rnd(0.08,0.6),
+                ph:rnd(0,Math.PI*2), spd:rnd(0.4,2.2),
+            });
+        }
+
+        // Speed rays
+        for(let i=0;i<130;i++){
+            rays.push({
+                ang:rnd(0,Math.PI*2), inn:rnd(18,50),
+                len:rnd(W*0.08,W*0.72), spr:rnd(0.001,0.028),
+                w:rnd(0.3,4), op:rnd(0.04,0.38),
+                ph:rnd(0,Math.PI*2), spd:rnd(0.4,2.8),
+            });
+        }
+
+        // Particles
+        for(let i=0;i<320;i++){
+            const ang=rnd(0,Math.PI*2), d=rnd(Math.min(W,H)*0.28, Math.max(W,H)*0.72);
+            particles.push({
+                x:CX+Math.cos(ang)*d, y:CY+Math.sin(ang)*d*0.72,
+                vx:Math.cos(ang)*rnd(0.15,1.8), vy:Math.sin(ang)*rnd(0.15,1.4),
+                r:rnd(0.6,6), op:rnd(0.15,0.95),
+                streak:rnd(0,1)>0.5, sLen:rnd(6,55),
+                ph:rnd(0,Math.PI*2), spd:rnd(0.5,2.2),
+            });
+        }
+    }
+    initIdle();
+
+    function addRing(){ rings.push({r:6, spd:rnd(2,5), op:rnd(0.28,0.7), w:rnd(1,4.5)}); }
+
+    // ─────────────────────────────────────────────
+    //  DRAW — blob
+    // ─────────────────────────────────────────────
+    function drawBlob(b, t){
+        const pulse=0.84+0.16*Math.sin(t*b.spd+b.ph);
+        const op=b.op*pulse;
+        ctx.beginPath();
+        ctx.moveTo(b.pts[0][0],b.pts[0][1]);
+        for(let i=1;i<b.pts.length;i++){
+            const [x0,y0]=b.pts[i-1],[x1,y1]=b.pts[i];
+            ctx.quadraticCurveTo(x0,y0,(x0+x1)/2,(y0+y1)/2);
+        }
+        ctx.closePath();
+        ctx.fillStyle=`rgba(255,255,255,${op})`; ctx.fill();
+        b.spikes.forEach(sp=>{
+            if(sp.length<4)return;
+            ctx.beginPath(); ctx.moveTo(sp[0][0],sp[0][1]);
+            for(let k=1;k<sp.length;k++) ctx.lineTo(sp[k][0],sp[k][1]);
+            ctx.closePath(); ctx.fillStyle=`rgba(255,255,255,${op*0.85})`; ctx.fill();
+        });
+        b.drops.forEach(d=>{
+            ctx.beginPath(); ctx.arc(d.x,d.y,d.r*pulse,0,Math.PI*2);
+            ctx.fillStyle=`rgba(255,255,255,${op*rnd(0.35,0.95)})`; ctx.fill();
+        });
+    }
+
+    // ─────────────────────────────────────────────
+    //  DRAW — vortex orb
+    // ─────────────────────────────────────────────
+    let vortexT = 0;
+    function drawVortex(t, fadeIn){
+        vortexT = t;
+        const orbR=62+11*Math.sin(t*1.5);
+        const s1=t*1.3, s2=-t*0.85;
+        const fp=(0.7+0.15*Math.sin(t*1.2))*fadeIn;
+
+        const halo=ctx.createRadialGradient(CX,CY,0,CX,CY,orbR*8);
+        halo.addColorStop(0,   `rgba(255,255,255,${fp})`);
+        halo.addColorStop(0.04,`rgba(255,255,255,${fp*0.92})`);
+        halo.addColorStop(0.10,`rgba(248,252,255,${fp*0.6})`);
+        halo.addColorStop(0.22,`rgba(230,245,255,${fp*0.28})`);
+        halo.addColorStop(0.42,'rgba(180,215,255,0.09)');
+        halo.addColorStop(1,   'rgba(0,0,0,0)');
+        ctx.fillStyle=halo; ctx.fillRect(0,0,W,H);
+
+        const core=ctx.createRadialGradient(CX,CY,0,CX,CY,orbR*1.05);
+        core.addColorStop(0,'rgba(255,255,255,1)');
+        core.addColorStop(0.6,'rgba(245,252,255,0.97)');
+        core.addColorStop(1,'rgba(220,238,255,0.5)');
+        ctx.beginPath(); ctx.arc(CX,CY,orbR*1.05,0,Math.PI*2);
+        ctx.fillStyle=core; ctx.fill();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(CX,CY,orbR*1.02,0,Math.PI*2); ctx.clip();
+        for(let i=0;i<7;i++){
+            const a=s1+(i/7)*Math.PI*2, r=orbR*(0.2+0.6*(i/7));
+            ctx.beginPath(); ctx.arc(CX,CY,r,a,a+Math.PI*1.35);
+            ctx.strokeStyle=`rgba(0,0,15,${0.3+0.15*Math.sin(t+i)})`;
+            ctx.lineWidth=4+2.5*Math.sin(t*1.2+i); ctx.stroke();
+        }
+        for(let i=0;i<5;i++){
+            const a=s2+(i/5)*Math.PI*2, r=orbR*(0.12+0.35*(i/5));
+            ctx.beginPath(); ctx.arc(CX,CY,r,a,a+Math.PI);
+            ctx.strokeStyle=`rgba(0,5,30,${0.25+0.1*Math.sin(t*0.9+i)})`;
+            ctx.lineWidth=2.5+Math.sin(t+i); ctx.stroke();
+        }
+        ctx.restore();
+
+        const pR=orbR*0.26+4*Math.sin(t*2.3);
+        const pupil=ctx.createRadialGradient(CX,CY,0,CX,CY,pR*2);
+        pupil.addColorStop(0,'rgba(0,0,0,1)');
+        pupil.addColorStop(0.45,'rgba(0,0,8,0.9)');
+        pupil.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.beginPath(); ctx.arc(CX,CY,pR*2,0,Math.PI*2);
+        ctx.fillStyle=pupil; ctx.fill();
+
+        if(t-lastRing>1.1){ addRing(); lastRing=t; }
+        for(let i=rings.length-1;i>=0;i--){
+            const v=rings[i]; v.r+=v.spd;
+            const age=v.r/(Math.max(W,H)*0.6);
+            if(age>=1){rings.splice(i,1);continue;}
+            ctx.beginPath(); ctx.arc(CX,CY,v.r,0,Math.PI*2);
+            ctx.strokeStyle=`rgba(255,255,255,${v.op*Math.pow(1-age,1.6)*fadeIn})`;
+            ctx.lineWidth=v.w*(1-age*0.4); ctx.stroke();
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    //  MAIN RENDER LOOP
+    // ─────────────────────────────────────────────
+    let flashOp=0, nextFlash=rnd(3,6);
+    const startMs = performance.now();
+
+    function draw(){
+        const now = (performance.now() - startMs) / 1000;
+        ctx.clearRect(0,0,W,H);
+
+        /* ═══ PHASE 1 ═══ */
+        if(now < P1_END){
+
+            // Pure black
+            ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+
+            // Draw every slash event that is currently alive
+            slashEvents.forEach(ev=>{
+                const age = now - ev.t;
+                if(age < 0 || age > ev.dur) return;
+                const fade = 1 - easeO(age/ev.dur);
+                const [r,g,b] = ev.col;
+
+                ev.lines.forEach(ln=>{
+                    // outer glow
+                    const gg=ctx.createLinearGradient(ln.x0,ln.y0,ln.x1,ln.y1);
+                    gg.addColorStop(0,  'rgba(0,0,0,0)');
+                    gg.addColorStop(0.12,`rgba(${r},${g},${b},${ln.glowOp*fade})`);
+                    gg.addColorStop(0.5, `rgba(${r},${g},${b},${ln.glowOp*fade})`);
+                    gg.addColorStop(0.88,`rgba(${r},${g},${b},${ln.glowOp*fade})`);
+                    gg.addColorStop(1,  'rgba(0,0,0,0)');
+                    ctx.beginPath(); ctx.moveTo(ln.x0,ln.y0); ctx.lineTo(ln.x1,ln.y1);
+                    ctx.strokeStyle=gg; ctx.lineWidth=ln.glowW; ctx.stroke();
+
+                    // bright core line — white center, colored edges
+                    const cg=ctx.createLinearGradient(ln.x0,ln.y0,ln.x1,ln.y1);
+                    cg.addColorStop(0,  'rgba(255,255,255,0)');
+                    cg.addColorStop(0.08,`rgba(255,255,255,${ln.op*fade})`);
+                    cg.addColorStop(0.5, `rgba(${r},${g},${b},${ln.op*fade})`);
+                    cg.addColorStop(0.92,`rgba(255,255,255,${ln.op*fade})`);
+                    cg.addColorStop(1,  'rgba(255,255,255,0)');
+                    ctx.beginPath(); ctx.moveTo(ln.x0,ln.y0); ctx.lineTo(ln.x1,ln.y1);
+                    ctx.strokeStyle=cg; ctx.lineWidth=ln.coreW; ctx.stroke();
+                });
+
+                // micro flash on each slash birth
+                if(age < 0.04){
+                    const flashP = (1-age/0.04)*0.22;
+                    ctx.fillStyle=`rgba(${r},${g},${b},${flashP})`;
+                    ctx.fillRect(0,0,W,H);
+                }
+            });
+
+            // Color tint from most recent active slash
+            const active = slashEvents.filter(ev=>{ const a=now-ev.t; return a>=0&&a<ev.dur; });
+            if(active.length){
+                const last = active[active.length-1];
+                const a = now-last.t;
+                const [r,g,b]=last.col;
+                const tp = (1-easeO(a/last.dur))*0.07;
+                ctx.fillStyle=`rgba(${r},${g},${b},${tp})`; ctx.fillRect(0,0,W,H);
+            }
+
+            // Vignette
+            const vig=ctx.createRadialGradient(CX,CY,Math.min(W,H)*0.2,CX,CY,Math.max(W,H)*0.78);
+            vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.88)');
+            ctx.fillStyle=vig; ctx.fillRect(0,0,W,H);
+        }
+
+        /* ═══ PHASE 2 ═══ */
+        else if(now < P2_END){
+            const p2 = now - P1_END;                      // 0..1.5
+            const prog = clamp(p2/(P2_END-P1_END),0,1);
+            const ep   = easeIO(prog);
+
+            ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+
+            // Last batch of horizontal lines collapse toward center
+            const batch = slashEvents.slice(-6);
+            batch.forEach(ev=>{
+                const [r,g,b]=ev.col;
+                ev.lines.forEach(ln=>{
+                    const x0=lerp(ln.x0,CX,ep*0.95), y0=lerp(ln.y0,CY,ep*0.95);
+                    const x1=lerp(ln.x1,CX,ep*0.95), y1=lerp(ln.y1,CY,ep*0.95);
+                    const op=(1-ep)*ln.op, gop=(1-ep)*ln.glowOp;
+
+                    const gg=ctx.createLinearGradient(x0,y0,x1,y1);
+                    gg.addColorStop(0,'rgba(0,0,0,0)');
+                    gg.addColorStop(0.5,`rgba(${r},${g},${b},${gop})`);
+                    gg.addColorStop(1,'rgba(0,0,0,0)');
+                    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+                    ctx.strokeStyle=gg; ctx.lineWidth=ln.glowW*(1-ep*0.6); ctx.stroke();
+
+                    const cg=ctx.createLinearGradient(x0,y0,x1,y1);
+                    cg.addColorStop(0,'rgba(255,255,255,0)');
+                    cg.addColorStop(0.5,`rgba(255,255,255,${op})`);
+                    cg.addColorStop(1,'rgba(255,255,255,0)');
+                    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+                    ctx.strokeStyle=cg; ctx.lineWidth=ln.coreW; ctx.stroke();
+                });
+            });
+
+            // Converging colored rings → center
+            [[138,43,226],[30,144,255],[220,20,60]].forEach(([r,g,b],i)=>{
+                const startR = Math.max(W,H)*0.6;
+                const ringR  = lerp(startR*(0.7+i*0.18), 0, ep);
+                if(ringR<1)return;
+                ctx.beginPath(); ctx.arc(CX,CY,ringR,0,Math.PI*2);
+                ctx.strokeStyle=`rgba(${r},${g},${b},${(1-ep)*0.6})`;
+                ctx.lineWidth=3+i*1.5; ctx.stroke();
+                // glow
+                ctx.beginPath(); ctx.arc(CX,CY,ringR,0,Math.PI*2);
+                ctx.strokeStyle=`rgba(${r},${g},${b},${(1-ep)*0.15})`;
+                ctx.lineWidth=(3+i*1.5)*5; ctx.stroke();
+            });
+
+            // Central explosion burst growing in
+            const burst = easeO(ep);
+            const burstR = burst * 80;
+            if(burstR>1){
+                const mid = Math.sin(prog*Math.PI);
+                // flash
+                ctx.fillStyle=`rgba(255,255,255,${mid*0.9})`; ctx.fillRect(0,0,W,H);
+                // orb
+                const halo=ctx.createRadialGradient(CX,CY,0,CX,CY,burstR*7*burst);
+                halo.addColorStop(0,`rgba(255,255,255,${burst})`);
+                halo.addColorStop(0.08,`rgba(240,248,255,${burst*0.7})`);
+                halo.addColorStop(0.3,`rgba(200,230,255,${burst*0.2})`);
+                halo.addColorStop(1,'rgba(0,0,0,0)');
+                ctx.fillStyle=halo; ctx.fillRect(0,0,W,H);
+                ctx.beginPath(); ctx.arc(CX,CY,burstR,0,Math.PI*2);
+                const cg=ctx.createRadialGradient(CX,CY,0,CX,CY,burstR);
+                cg.addColorStop(0,'rgba(255,255,255,1)');
+                cg.addColorStop(1,'rgba(200,230,255,0)');
+                ctx.fillStyle=cg; ctx.fill();
+            }
+
+            // Vignette
+            const vig=ctx.createRadialGradient(CX,CY,Math.min(W,H)*0.15,CX,CY,Math.max(W,H)*0.75);
+            vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.92)');
+            ctx.fillStyle=vig; ctx.fillRect(0,0,W,H);
+        }
+
+        /* ═══ PHASE 3 — UNLIMITED VOID IDLE ═══ */
+        else {
+            if(!pageRevealed){
+                pageRevealed = true;
+                pageContent.classList.add('page-visible');
+            }
+            const t3    = now - P2_END;
+            const fadeIn = clamp(t3/0.7, 0, 1);
+
+            ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+
+            // Speed rays
+            ctx.save();
+            rays.forEach(r=>{
+                const fl=0.5+0.5*Math.abs(Math.sin(t3*r.spd+r.ph));
+                const op=r.op*fl*fadeIn;
+                const a0=r.ang-r.spr, a1=r.ang+r.spr;
+                const inn=r.inn, out=inn+r.len;
+                const px0=CX+Math.cos(a0)*inn, py0=CY+Math.sin(a0)*inn;
+                const px1=CX+Math.cos(a1)*inn, py1=CY+Math.sin(a1)*inn;
+                const px2=CX+Math.cos(a1)*out, py2=CY+Math.sin(a1)*out;
+                const px3=CX+Math.cos(a0)*out, py3=CY+Math.sin(a0)*out;
+                const mx=(px2+px3)/2, my=(py2+py3)/2;
+                const g=ctx.createLinearGradient(CX,CY,mx,my);
+                g.addColorStop(0,`rgba(255,255,255,${op})`);
+                g.addColorStop(0.5,`rgba(240,250,255,${op*0.55})`);
+                g.addColorStop(1,'rgba(255,255,255,0)');
+                ctx.beginPath();
+                ctx.moveTo(px0,py0); ctx.lineTo(px1,py1);
+                ctx.lineTo(px2,py2); ctx.lineTo(px3,py3);
+                ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+            });
+            ctx.restore();
+
+            // White slashes
+            ctx.save();
+            idleSlashes.forEach(s=>{
+                const fl=0.5+0.5*Math.abs(Math.sin(t3*s.spd+s.ph));
+                const op=s.op*fl*fadeIn;
+                const g=ctx.createLinearGradient(s.x0,s.y0,s.x1,s.y1);
+                g.addColorStop(0,'rgba(255,255,255,0)');
+                g.addColorStop(0.2,`rgba(255,255,255,${op})`);
+                g.addColorStop(0.8,`rgba(255,255,255,${op})`);
+                g.addColorStop(1,'rgba(255,255,255,0)');
+                ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1);
+                ctx.strokeStyle=g; ctx.lineWidth=s.w; ctx.stroke();
+            });
+            ctx.restore();
+
+            // Ink blobs
+            blobs.forEach(b=>drawBlob(b,t3));
+
+            // Debris
+            ctx.save();
+            particles.forEach(p=>{
+                const fl=0.55+0.45*Math.sin(t3*p.spd+p.ph);
+                const op=p.op*fl*fadeIn;
+                if(p.streak){
+                    const ex=p.x+p.vx*p.sLen, ey=p.y+p.vy*p.sLen;
+                    const g=ctx.createLinearGradient(p.x,p.y,ex,ey);
+                    g.addColorStop(0,`rgba(255,255,255,${op})`);
+                    g.addColorStop(1,'rgba(255,255,255,0)');
+                    ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(ex,ey);
+                    ctx.strokeStyle=g; ctx.lineWidth=p.r*0.7; ctx.stroke();
+                } else {
+                    ctx.beginPath(); ctx.arc(p.x,p.y,p.r*fl,0,Math.PI*2);
+                    ctx.fillStyle=`rgba(255,255,255,${op})`; ctx.fill();
+                }
+            });
+            ctx.restore();
+
+            // Vortex orb
+            drawVortex(t3, fadeIn);
+
+            // Periodic flash
+            if(t3 > nextFlash){
+                flashOp = rnd(0.5, 0.88);
+                nextFlash = t3 + rnd(2.2, 5.5);
+            }
+            if(flashOp>0.005){
+                ctx.fillStyle=`rgba(255,255,255,${flashOp*fadeIn})`;
+                ctx.fillRect(0,0,W,H);
+                flashOp*=0.82;
+            }
+
+            // Vignette
+            const vig=ctx.createRadialGradient(CX,CY,Math.min(W,H)*0.15,CX,CY,Math.max(W,H)*0.75);
+            vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.9)');
+            ctx.fillStyle=vig; ctx.fillRect(0,0,W,H);
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    addRing();
+    draw();
+})();
+</script>
+</body>
+</html>
